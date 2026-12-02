@@ -1,5 +1,5 @@
 (function(){
-  var C=function(v){return Math.max(0,Math.min(1,v))},root=document.documentElement,pin=document.getElementById('pin'),story=document.getElementById('story');
+  var bb=document.getElementById('buybar'),off=document.getElementById('oferta'),cp=document.querySelector('.copy'),C=function(v){return Math.max(0,Math.min(1,v))},root=document.documentElement,pin=document.getElementById('pin'),story=document.getElementById('story');
   /* palavras */
   var w=document.getElementById('words');w.innerHTML=w.textContent.split(' ').map(function(x){return '<span>'+x+'</span>'}).join(' ');
   var ws=w.querySelectorAll('span');
@@ -8,7 +8,7 @@
   function frame(){
     var y=scrollY,h=root.scrollHeight-innerHeight;
     root.style.setProperty('--sp',h>0?y/h:0);root.style.setProperty('--sy',y);
-    win(pin,prog(pin,pin));win(story,prog(story,story));
+    var pp=prog(pin,pin);win(pin,pp);cp.style.visibility=pp>.24?'hidden':'';var o=off.getBoundingClientRect();bb.classList.toggle('show',y>innerHeight*.7&&!(o.top<innerHeight*.75&&o.bottom>0));win(story,prog(story,story));
     var r=w.getBoundingClientRect(),k=C((innerHeight*.85-r.top)/(r.height+innerHeight*.4)),n=Math.floor(k*ws.length*1.15);
     ws.forEach(function(s,i){s.classList.toggle('on',i<n)});
   }
@@ -30,7 +30,7 @@
   var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if('IntersectionObserver' in window&&!rm){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-    document.querySelectorAll('.head,.grid,.offer,.stack,.row,.final .wrap').forEach(function(el){el.classList.add('rv');io.observe(el)});
+    document.querySelectorAll('.head,.grid,.offer,.stack,.row,.cmp,.final .wrap').forEach(function(el){el.classList.add('rv');io.observe(el)});
     var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);io2.unobserve(e.target)}})},{threshold:.6});
     document.querySelectorAll('[data-n]').forEach(function(el){io2.observe(el)});
   }else{document.querySelectorAll('[data-n]').forEach(function(el){el.textContent=el.dataset.n+(el.hasAttribute('data-plus')?'+':'')})}
